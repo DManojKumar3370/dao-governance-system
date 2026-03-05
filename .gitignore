@@ -1,0 +1,13 @@
+node_modules/
+artifacts/
+cache/
+.env
+.env.local
+.env.*.local
+dist/
+build/
+*.log
+.DS_Store
+deployed-addresses.json
+coverage/
+.nyc_output/

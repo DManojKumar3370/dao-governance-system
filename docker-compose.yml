@@ -1,0 +1,36 @@
+version: '3.8'
+
+services:
+  hardhat:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: dao-governance-hardhat
+    ports:
+      - "8545:8545"
+    volumes:
+      - .:/app
+      - /app/node_modules
+    environment:
+      - RPC_URL=http://127.0.0.1:8545
+    command: npx hardhat node
+    networks:
+      - dao-network
+
+  test:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: dao-governance-test
+    depends_on:
+      - hardhat
+    volumes:
+      - .:/app
+      - /app/node_modules
+    command: npm test
+    networks:
+      - dao-network
+
+networks:
+  dao-network:
+    driver: bridge
